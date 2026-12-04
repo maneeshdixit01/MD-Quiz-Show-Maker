@@ -1,0 +1,6 @@
+{
+  "appId": "com.md.quizshowmaker",
+  "appName": "MD Quiz Show Maker",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
