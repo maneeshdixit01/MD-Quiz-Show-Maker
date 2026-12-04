@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#07142e">
+<title>MD Quiz Show Maker</title>
+<style>
+:root{--navy:#07142e;--panel:#102b59;--gold:#f6c453;--gold2:#ffe7a0;--green:#19b86b;--red:#f04452;--muted:#9eb0d0}
+*{box-sizing:border-box}body{margin:0;background:#050d20;color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:16px 18px;background:linear-gradient(110deg,#08152f,#142d5c);border-bottom:1px solid #d6a83f66;position:sticky;top:0;z-index:3}
+.brand{font-weight:900;letter-spacing:.6px;color:var(--gold);font-size:20px}.sub{font-size:12px;color:#b8c7e1;margin-top:3px}
+main{max-width:1100px;margin:auto;padding:14px;display:grid;gap:14px}
+.card{background:#0c1c3a;border:1px solid #29436d;border-radius:16px;padding:14px;box-shadow:0 8px 24px #0005}
+h2{font-size:16px;margin:0 0 12px;color:var(--gold2)}
+label{display:block;font-size:12px;color:#b8c7e1;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #35517f;background:#07142e;color:#fff;font:inherit}
+textarea{min-height:72px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:11px;padding:12px 15px;background:linear-gradient(135deg,#f5c451,#d99a24);color:#1a1a1a;font-weight:800;font-size:14px}
+button.secondary{background:#1b3767;color:#fff;border:1px solid #46618e}button:disabled{opacity:.45}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#stage{width:100%;aspect-ratio:9/16;max-height:620px;background:#030916;border-radius:14px;display:block;border:1px solid #c79d3e}
+.previewWrap{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.note{font-size:12px;color:#aebbd2;line-height:1.5}
+.qitem{border:1px solid #304a75;padding:10px;border-radius:12px;margin-top:9px;background:#091832}
+.qitem strong{font-size:13px}.qitem small{color:#9eb0d0}
+@media(min-width:850px){main{grid-template-columns:1fr 1fr;align-items:start}.wide{grid-column:1/-1}#stage{max-height:700px}}
+</style>
+</head>
+<body>
+<header><div class="brand">✦ MD QUIZ SHOW MAKER</div><div class="sub">TV Game Show Style • Hindi MCQ Video Creator</div></header>
+<main>
+<section class="card">
+<h2>① प्लेटफॉर्म और चैनल बैनर</h2>
+<div class="grid">
+<div><label>वीडियो प्लेटफॉर्म</label><select id="platform"><option value="instagram">Instagram Reel</option><option value="facebook">Facebook Reel</option><option value="youtubeShorts">YouTube Shorts</option><option value="youtube">YouTube Video</option></select></div>
+<div><label>वीडियो अनुपात</label><select id="ratio"><option value="portrait">9:16 Portrait</option><option value="landscape">16:9 Landscape</option></select></div>
+</div>
+<label>बैनर / चैनल नाम</label><select id="channel"><option>Current Affairs &amp; GK Quiz (Hindi)</option><option>सामान्य ज्ञान और समसामयिकी</option><option>GK Marathon 50</option><option>MD EduSphere</option><option value="custom">Custom नाम लिखें</option></select>
+<div id="customBox" hidden><label>अपना चैनल नाम</label><input id="customName" placeholder="अपने चैनल का नाम लिखें"></div>
+<div class="grid">
+<div><label>प्रश्नों की संख्या</label><select id="count"><option>5</option><option>10</option><option>20</option><option>30</option><option>50</option><option value="custom">Custom</option></select></div>
+<div><label>हर प्रश्न का टाइमर (सेकंड)</label><select id="timer"><option>10</option><option>15</option><option>20</option><option>30</option></select></div>
+</div>
+<label>वीडियो का शीर्षक (वैकल्पिक)</label><input id="videoTitle" placeholder="आज का GK Game Show">
+<div class="note">प्लेटफॉर्म बदलने पर सुझाया गया अनुपात अपने-आप बदलेगा; आप अनुपात मैन्युअली भी चुन सकते हैं। चुना हुआ चैनल बैनर पूरे वीडियो में दिखेगा।</div>
+</section>
+
+<section class="card">
+<h2>② प्रश्न बैंक</h2>
+<div class="note">एक प्रश्न के साथ चार विकल्प और सही विकल्प चुनें। आप जितने प्रश्न जोड़ेंगे, वीडियो में उतने ही प्रश्न उपलब्ध होंगे।</div>
+<label>प्रश्न</label><textarea id="question" placeholder="प्रश्न यहाँ लिखें"></textarea>
+<div class="grid">
+<div><label>विकल्प A</label><input id="a" placeholder="विकल्प A"></div><div><label>विकल्प B</label><input id="b" placeholder="विकल्प B"></div>
+<div><label>विकल्प C</label><input id="c" placeholder="विकल्प C"></div><div><label>विकल्प D</label><input id="d" placeholder="विकल्प D"></div>
+</div>
+<label>सही उत्तर</label><select id="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+<div class="actions"><button id="addQuestion">+ प्रश्न जोड़ें</button><button class="secondary" id="sample">नमूना प्रश्न भरें</button><button class="secondary" id="clear">प्रश्न हटाएँ</button></div>
+<div id="questionList"></div>
+</section>
+
+<section class="card wide">
+<h2>③ Game Show Preview</h2>
+<div class="previewWrap">
+<canvas id="stage" width="720" height="1280"></canvas>
+<div class="actions">
+<button id="preview">▶ Preview चलाएँ</button>
+<button class="secondary" id="pause">Ⅱ रोकें</button>
+<button class="secondary" id="next">अगला प्रश्न</button>
+<button class="secondary" id="export">Preview वीडियो रिकॉर्ड करें</button>
+<button class="secondary" id="downloadBank">प्रश्न बैंक JSON सेव करें</button>
+<input id="loadBank" type="file" accept=".json,application/json" hidden>
+<button class="secondary" id="importBank">JSON प्रश्न बैंक खोलें</button>
+</div>
+<div class="note" id="status">पहले प्रश्न जोड़ें। Preview में Game Show स्टेज, चैनल बैनर, विकल्प और सही उत्तर का reveal दिखेगा।</div>
+<div class="note"><b>नोट:</b> यह शुरुआती स्वतंत्र प्रोजेक्ट है। इस पहले संस्करण में Canvas preview और ब्राउज़र-सपोर्टेड रिकॉर्डिंग का आधार दिया गया है। Android पर भरोसेमंद MP4 + Gallery export और Smart Image (Wikimedia/Wikipedia, approval और offline cache) अगली तकनीकी परत में जोड़ी जाएगी; अभी MP4/Gallery export का दावा नहीं किया जा रहा।</div>
+</div>
+</section>
+</main>
+<script src="app.js"></script>
+</body></html>
